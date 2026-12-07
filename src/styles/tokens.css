@@ -1,0 +1,166 @@
+/*
+  ClubOS design language, v3.1: the club zine in cloud blue, navy and white
+  VOICE   Loud, handmade, student-run. A photocopied club flyer, not a SaaS dashboard.
+  IDEA    Every page is an issue of the club's own zine: masthead, columns, stickers, tape.
+  PICTURE Risograph spot colours printed slightly off-register; tiny members cut out and pasted in.
+  COLOUR  White paper, navy ink for all wording and solid blocks, cloud blue as the main colour.
+  TYPE    Big Shoulders Display for poster headlines, Instrument Sans for reading, Caveat for margin notes.
+*/
+:root {
+  color-scheme: light;
+
+  /* Three-colour system: cloud blue (main), navy (wording, solid blocks), white (passive) */
+  --cloud: #a9d4f5;
+  --cloud-2: #6fb3e8;
+  --cloud-3: #cfe6f8;
+  --cloud-wash: #eef6fd;
+  --navy: #14284b;
+  --navy-2: #22395f;
+  --accent-text: #2b6aa8;
+
+  --paper: #ffffff;
+  --paper-2: #f1f7fd;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --ink: #14284b;
+  --ink-2: #3a4f73;
+  --ink-3: #66789a;
+  --ink-4: #a2b1c9;
+  --line: #d9e6f3;
+  --line-2: #b9cde3;
+  --rule: #14284b;
+
+  /* Solid feature blocks: navy */
+  --forest: #14284b;
+  --forest-2: #22395f;
+  --forest-3: #6fb3e8;
+  --forest-ink: #ffffff;
+  --forest-mute: #b3c8e6;
+
+  /* Main colour: cloud blue (historical names kept so every component follows) */
+  --lime: #a9d4f5;
+  --lime-2: #6fb3e8;
+  --lime-ink: #14284b;
+  --lime-wash: #e6f2fc;
+
+  --pink: #6fb3e8;
+  --pink-d: #2b6aa8;
+  --tomato: #6fb3e8;
+  --tomato-wash: #e6f2fc;
+  --teal: #1f4e87;
+  --teal-2: #6fb3e8;
+  --teal-wash: #e6f2fc;
+  --berry: #22395f;
+  --berry-wash: #e6f2fc;
+  --sky: #2b6aa8;
+  --sky-2: #a9d4f5;
+  --sky-wash: #eef6fd;
+  --leaf: #6fb3e8;
+  --orange: #a9d4f5;
+
+  --chart: #14284b;
+  --chart-2: #3a4f73;
+
+  --warn: #c7741f;
+  --warn-wash: #fbeedd;
+  --danger: #c8372a;
+  --danger-wash: #fbe1dd;
+
+  --r-xs: 2px;
+  --r-sm: 3px;
+  --r: 4px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+
+  --f-display: 'Big Shoulders Display Variable', 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+  --f-ui: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --f-hand: 'Caveat Variable', 'Caveat', 'Comic Sans MS', cursive;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 110ms;
+  --t: 180ms;
+  --t-slow: 340ms;
+
+  --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--cloud-2);
+  --shadow-card: none;
+  --shadow-pop: 6px 6px 0 var(--ink);
+  --hard: 4px 4px 0 var(--ink);
+
+  --rail-w: 0px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0b1730;
+  --paper-2: #12213f;
+  --surface: #0f1d38;
+  --raised: #142444;
+  --ink: #eaf3fc;
+  --ink-2: #c2d3ea;
+  --ink-3: #8ea3c4;
+  --ink-4: #5d7194;
+  --line: #22355a;
+  --line-2: #33497a;
+  --rule: #eaf3fc;
+  --forest: #1c3360;
+  --forest-2: #24407a;
+  --forest-ink: #ffffff;
+  --forest-mute: #9fb6da;
+  --lime-wash: #16294b;
+  --tomato-wash: #16294b;
+  --teal-wash: #16294b;
+  --berry-wash: #16294b;
+  --sky-wash: #12213f;
+  --cloud-wash: #12213f;
+  --accent-text: #a9d4f5;
+  --chart: #a9d4f5;
+  --warn-wash: #3a2610;
+  --danger-wash: #3a1610;
+  --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--cloud);
+  --shadow-pop: 6px 6px 0 var(--cloud-2);
+  --hard: 4px 4px 0 var(--cloud-2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #0b1730;
+    --paper-2: #12213f;
+    --surface: #0f1d38;
+    --raised: #142444;
+    --ink: #eaf3fc;
+    --ink-2: #c2d3ea;
+    --ink-3: #8ea3c4;
+    --ink-4: #5d7194;
+    --line: #22355a;
+    --line-2: #33497a;
+    --rule: #eaf3fc;
+    --forest: #1c3360;
+    --forest-2: #24407a;
+    --forest-ink: #ffffff;
+    --forest-mute: #9fb6da;
+    --lime-wash: #16294b;
+    --tomato-wash: #16294b;
+    --teal-wash: #16294b;
+    --berry-wash: #16294b;
+    --sky-wash: #12213f;
+    --cloud-wash: #12213f;
+    --accent-text: #a9d4f5;
+    --chart: #a9d4f5;
+    --warn-wash: #3a2610;
+    --danger-wash: #3a1610;
+    --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--cloud);
+    --shadow-pop: 6px 6px 0 var(--cloud-2);
+    --hard: 4px 4px 0 var(--cloud-2);
+  }
+}
+
+.tone-teal,
+.tone-berry,
+.tone-sky {
+  --forest: #1f4e87;
+  --forest-2: #2b6aa8;
+  --forest-ink: #ffffff;
+  --forest-mute: #b3c8e6;
+}
